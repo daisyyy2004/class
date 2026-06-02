@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>日常興趣</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- 引進台灣開源免費「jf open 粉圓體」字體連結 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-jianshe-openhunyuan@1.0.0/css/font-jianshe-openhunyuan.min.css">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- 客製化風格與滑鼠懸停變色 CSS -->
+  <style>
+    /* 全網頁所有標題、內文一律套用「粉圓體」 */
+    body, h1, h2, h3, h4, h5, h6, p, span, a, input, textarea, button, .sitename, .navmenu a, .title-custom, .description-custom {
+      font-family: 'jf-openhunyuan', "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif !important;
+    }
+
+    /* 上方導覽列字體與顏色完全同步 */
+    .navmenu a, .navmenu a:focus {
+      color: #54493b !important;
+      font-weight: 600 !important;
+      position: relative;
+    }
+
+    .navmenu a:hover, .navmenu .active, .navmenu .active:focus {
+      color: #7a4f2d !important;
+    }
+
+    /* 導覽列圓潤底線膠囊置中 */
+    .navmenu a:before {
+      content: "";
+      position: absolute;
+      background-color: #7a4f2d !important; 
+      height: 4px !important; 
+      width: 60% !important; 
+      border-radius: 50px !important; 
+      bottom: -6px !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+    }
+
+    /* 右上角社群連結改為咖啡色 */
+    .header-social-links a {
+      color: #7a4f2d !important;
+    }
+
+    /* 拔除厚重方框背景，改為極簡質感的無邊框日雜排版，並加上過渡動畫 */
+    .service-item-custom {
+      background: transparent !important;
+      padding: 50px 35px; 
+      height: 100%;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      position: relative;
+      cursor: pointer;
+      /* 讓所有子元素的變色與位移過程在 0.3 秒內平滑發生 */
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* 手繪 SVG 外層區塊 */
+    .icon-box-custom {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 25px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+    }
+
+    /* 控制手繪 SVG 圖標的大小、原本焦糖咖啡色，以及流暢漸變效果 */
+    .icon-box-custom svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: #7a4f2d;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* 卡片標題文字原本顏色 */
+    .title-custom {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #403527;
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+      transition: color 0.3s ease;
+    }
+
+    /* 幫標題下方加一條隱藏的小襯線，點過去才顯示 */
+    .title-custom::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 3px;
+      background-color: #4a2f1b;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+
+    /* 卡片內文敘述原本顏色 */
+    .description-custom {
+      font-size: 1.05rem;
+      color: #6e5f4c;
+      line-height: 1.7;
+      margin-top: 10px;
+      transition: color 0.3s ease;
+    }
+
+    /* ========================================================
+       加強版：滑鼠點過去/移入的變色與動畫反饋效果 (:hover)
+       ======================================================== */
+    
+    /* 1. 圖標動態：移入時圖標放大 1.15 倍，且帶有微幅旋轉，顏色加深 */
+    .service-item-custom:hover .icon-box-custom svg {
+      stroke: #4a2f1b;
+      transform: scale(1.15) rotate(3deg);
+    }
+
+    /* 2. 標題動態：字體顏色加深、文字稍微加粗 */
+    .service-item-custom:hover .title-custom {
+      color: #4a2f1b;
+      font-weight: 700 !important;
+    }
+
+    /* 3. 標題下劃線動態：移入時展開下方小圓潤襯線 */
+    .service-item-custom:hover .title-custom::after {
+      width: 40px;
+    }
+
+    /* 4. 內文動態：字色加深提升閱讀對比 */
+    .service-item-custom:hover .description-custom {
+      color: #382414;
+    }
+  </style>
+</head>
+
+<body class="services-page">
+
+  <header id="header" class="header d-flex align-items-center light-background sticky-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <h1 class="sitename">@kaiizhui</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">基本資料</a></li>
+          <li><a href="resume.html">個人簡歷</a></li>
+          <li><a href="services.html" class="active">日常興趣</a></li>
+          <li><a href="portfolio.html">插畫作品</a></li>
+          <li><a href="contact.html">聯絡方式</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="header-social-links">
+        <a href="https://www.facebook.com/chen.kai.zhu.116909/" class="facebook" target="_blank"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com/kaiizhui?igsh=eDg5NGU0c2s5ZWht" class="instagram" target="_blank"><i class="bi bi-instagram"></i></a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Services Section (暖黃底色大背景) -->
+    <section id="services" class="services section" style="background-color: #fceecb; padding: 75px 0; min-height: 85vh;">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up" style="text-align: center; margin-bottom: 60px;">
+        <h2 style="font-weight: 600; color: #403527; letter-spacing: 2px; margin-bottom: 18px; font-size: 2.5rem;">日常興趣</h2>
+        <p style="color: #6e5f4c; font-size: 1.15rem; font-weight: 500;">生活中不可或缺的六大元素</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row gy-4 align-items-stretch">
+
+          <!-- 元素 1：閱讀 (翻開的書本 SVG) -->
+          <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-item-custom text-center w-100">
+              <div class="icon-box-custom">
+                <svg viewBox="0 0 24 24">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="title-custom">閱讀</h3>
+              </div>
+              <p class="description-custom">偏好散文作品，喜歡時間從文字流逝的感覺。</p>
+            </div>
+          </div><!-- End Element Item -->
+
+          <!-- 元素 2：動漫 (手繪螢幕與多功能控制鍵 SVG) -->
+          <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-item-custom text-center w-100">
+              <div class="icon-box-custom">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                  <path d="M6 8l3 2-3 2z"></path>
+                  <circle cx="15" cy="10" r="1"></circle>
+                  <circle cx="17.5" cy="10" r="1"></circle>
+                </svg>
+              </div>
+              <div>
+                <h3 class="title-custom">動漫</h3>
+              </div>
+              <p class="description-custom">什麼類型都看，最喜歡的動漫是排球少年。</p>
+            </div>
+          </div><!-- End Element Item -->
+
+          <!-- 元素 3：音樂 (律動雙音符 SVG) -->
+          <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-item-custom text-center w-100">
+              <div class="icon-box-custom">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <h3 class="title-custom">音樂</h3>
+              </div>
+              <p class="description-custom">耳朵停不下來的人，活著不能沒有音樂！</p>
+            </div>
+          </div><!-- End Element Item -->
+
+          <!-- 元素 4：哈利波特 (閃電與神祕星芒 SVG，加快出場延遲至 150ms) -->
+          <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="150">
+            <div class="service-item-custom text-center w-100">
+              <div class="icon-box-custom">
+                <svg viewBox="0 0 24 24">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                  <path d="M19 3l.5 1 .5-1-.5-1zM4 20l.5 1 .5-1-.5-1z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="title-custom">哈利波特</h3>
+              </div>
+              <p class="description-custom">超級小說黨，從小到大反覆看了至少五遍。</p>
+            </div>
+          </div><!-- End Element Item -->
+
+          <!-- 元素 5：Vlog (手繪生活紀錄攝影機 SVG，加快出場延遲至 200ms) -->
+          <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-item-custom text-center w-100">
+              <div class="icon-box-custom">
+                <svg viewBox="0 0 24 24">
+                  <path d="M23 7l-7 5 7 5V7z"></path>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                  <circle cx="6" cy="12" r="2"></circle>
+                </svg>
+              </div>
+              <div>
+                <h3 class="title-custom">Vlog</h3>
+              </div>
+              <p class="description-custom">喜歡看別人（尤其是漂亮女生）的生活日常。</p>
+            </div>
+          </div><!-- End Element Item -->
+
+          <!-- 元素 6：睡覺 (手繪彎月睡眠符號 SVG，加快出場延遲至 250ms) -->
+          <div class="col-lg-4 col-md-6 d-flex" data-aos="fade-up" data-aos-delay="250">
+            <div class="service-item-custom text-center w-100">
+              <div class="icon-box-custom">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                  <path d="M11 7h2M12 7v2M15 10h1.5M7 13h1"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="title-custom">睡覺</h3>
+              </div>
+              <p class="description-custom">可以一次睡超過15小時。</p>
+            </div>
+          </div><!-- End Element Item -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Services Section -->
+
+  </main>
+
+  <footer id="footer" class="footer light-background" style="background-color: #fceecb; border-top: 1px solid rgba(122, 79, 45, 0.1);">
+    <div class="container">
+      <div class="copyright text-center ">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">@kaiizhui</strong> <span>All Rights Reserved<br></span></p>
+      </div>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> | <a href="https://bootstrapmade.com/tools/">DevTools</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short" style="color: white;"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
